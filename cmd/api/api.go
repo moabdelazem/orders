@@ -88,14 +88,6 @@ func (app *Application) mount() http.Handler {
 		})
 	})
 
-	r.Get("/error", func(w http.ResponseWriter, r *http.Request) {
-		app.serverErrorResponse(w, r, fmt.Errorf("this is a test error"))
-	})
-
-	r.Get("/error-bad", func(w http.ResponseWriter, r *http.Request) {
-		app.badRequestResponse(w, r, fmt.Errorf("this is 400 should be warn"))
-	})
-
 	// Kubernetes probes
 	r.Get("/health", app.healthCheckHandler)
 	r.Get("/ready", app.readinessCheckHandler)
