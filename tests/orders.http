@@ -1,0 +1,318 @@
+### Liveness Probe (Kubernetes Health Check)
+GET http://localhost:8080/health
+
+### Readiness Probe (Kubernetes Readiness Check)
+GET http://localhost:8080/ready
+
+### Create Order - Success
+POST http://localhost:8080/v1/orders
+Content-Type: application/json
+
+{
+  "customer_id": 300,
+  "status": "pending",
+  "currency": "EGP",
+  "items": [
+    {
+      "product_id": 5001,
+      "quantity": 2,
+      "price": 49.99
+    },
+    {
+      "product_id": 5002,
+      "quantity": 1,
+      "price": 129.99
+    }
+  ]
+}
+
+### Create Order - Minimal (with defaults)
+POST http://localhost:8080/v1/orders
+Content-Type: application/json
+
+{
+  "customer_id": 202,
+  "items": [
+    {
+      "product_id": 5003,
+      "quantity": 3,
+      "price": 19.99
+    }
+  ]
+}
+
+### Create Order - Multiple Items
+POST http://localhost:8080/v1/orders
+Content-Type: application/json
+
+{
+  "customer_id": 203,
+  "status": "processing",
+  "currency": "EUR",
+  "items": [
+    {
+      "product_id": 5004,
+      "quantity": 1,
+      "price": 299.99
+    },
+    {
+      "product_id": 5005,
+      "quantity": 2,
+      "price": 39.99
+    },
+    {
+      "product_id": 5006,
+      "quantity": 1,
+      "price": 89.99
+    }
+  ]
+}
+
+### Create Order - Validation Error (missing customer_id)
+POST http://localhost:8080/v1/orders
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "product_id": 5007,
+      "quantity": 1,
+      "price": 25.00
+    }
+  ]
+}
+
+### Create Order - Validation Error (no items)
+POST http://localhost:8080/v1/orders
+Content-Type: application/json
+
+{
+  "customer_id": 204
+}
+
+### Create Order - Validation Error (invalid quantity)
+POST http://localhost:8080/v1/orders
+Content-Type: application/json
+
+{
+  "customer_id": 205,
+  "items": [
+    {
+      "product_id": 5008,
+      "quantity": 0,
+      "price": 15.00
+    }
+  ]
+}
+
+### Create Order - Validation Error (negative price)
+POST http://localhost:8080/v1/orders
+Content-Type: application/json
+
+{
+  "customer_id": 206,
+  "items": [
+    {
+      "product_id": 5009,
+      "quantity": 2,
+      "price": -10.00
+    }
+  ]
+}
+
+### Get Order by ID - Existing Order
+GET http://localhost:8080/v1/orders/1
+
+### Get Order by ID - Non-existent Order
+GET http://localhost:8080/v1/orders/999999
+
+### Get Order by ID - Invalid ID
+GET http://localhost:8080/v1/orders/abc
+
+### Delete Order - Existing Order (use ID from create response)
+DELETE http://localhost:8080/v1/orders/6
+
+### Delete Order - Non-existent Order
+DELETE http://localhost:8080/v1/orders/999999
+
+### Delete Order - Invalid ID
+DELETE http://localhost:8080/v1/orders/invalid
+
+### Delete Order
+DELETE http://localhost:8080/v1/orders/2
+
+### ============================================
+### GET ALL ORDERS TESTS
+### ============================================
+
+### Get All Orders - Success
+GET http://localhost:8080/v1/orders
+
+### ============================================
+### UPDATE ORDER TESTS
+### ============================================
+
+### Update Order - Success (change status and items)
+PUT http://localhost:8080/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "processing",
+  "currency": "USD",
+  "items": [
+    {
+      "product_id": 6001,
+      "quantity": 3,
+      "price": 35.00
+    }
+  ]
+}
+
+### Update Order - Change to Completed
+PUT http://localhost:8080/v1/orders/4
+Content-Type: application/json
+
+{
+  "status": "completed",
+  "items": [
+    {
+      "product_id": 6002,
+      "quantity": 1,
+      "price": 100.00
+    }
+  ]
+}
+
+### Update Order - Multiple Items
+PUT http://localhost:8080/v1/orders/5
+Content-Type: application/json
+
+{
+  "status": "processing",
+  "currency": "EUR",
+  "items": [
+    {
+      "product_id": 6003,
+      "quantity": 2,
+      "price": 50.00
+    },
+    {
+      "product_id": 6004,
+      "quantity": 1,
+      "price": 75.50
+    },
+    {
+      "product_id": 6005,
+      "quantity": 3,
+      "price": 25.00
+    }
+  ]
+}
+
+### Update Order - Non-existent Order
+PUT http://localhost:8080/v1/orders/999999
+Content-Type: application/json
+
+{
+  "status": "completed",
+  "items": [
+    {
+      "product_id": 7001,
+      "quantity": 1,
+      "price": 50.00
+    }
+  ]
+}
+
+### Update Order - Invalid Status
+PUT http://localhost:8080/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "invalid_status",
+  "items": [
+    {
+      "product_id": 7002,
+      "quantity": 1,
+      "price": 50.00
+    }
+  ]
+}
+
+### Update Order - Missing Status
+PUT http://localhost:8080/v1/orders/1
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "product_id": 7003,
+      "quantity": 1,
+      "price": 50.00
+    }
+  ]
+}
+
+### Update Order - No Items
+PUT http://localhost:8080/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "processing"
+}
+
+### Update Order - Invalid Item (zero quantity)
+PUT http://localhost:8080/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "processing",
+  "items": [
+    {
+      "product_id": 7005,
+      "quantity": 0,
+      "price": 50.00
+    }
+  ]
+}
+
+###
+# Process Order Tests
+###
+
+### Process Order - Success
+POST http://localhost:8080/v1/orders/1/process
+
+### Process Order - Non-existent Order
+POST http://localhost:8080/v1/orders/999999/process
+
+### Process Order - Invalid ID
+POST http://localhost:8080/v1/orders/abc/process
+
+###
+# Complete Order Tests
+###
+
+### Complete Order - Success
+POST http://localhost:8080/v1/orders/4/complete
+
+### Complete Order - Non-existent Order
+POST http://localhost:8080/v1/orders/999999/complete
+
+### Complete Order - Invalid ID
+POST http://localhost:8080/v1/orders/xyz/complete
+
+### Update Order - Invalid Item (zero quantity)
+PUT http://localhost:8080/v1/orders/1
+Content-Type: application/json
+
+{
+  "status": "processing",
+  "items": [
+    {
+      "product_id": 7005,
+      "quantity": 0,
+      "price": 50.00
+    }
+  ]
+}

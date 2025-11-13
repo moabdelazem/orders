@@ -1,0 +1,49 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Output directories
+bin/
+build/
+dist/
+out/
+
+# Go modules cache and vendor
+vendor/
+*.out
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+*.old
+*.orig
+
+# Git files
+.git
+.gitignore
+
+# Docker files
+Dockerfile*
+docker-compose.yml
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node or frontend dependencies (if applicable)
+node_modules/
+web/
+
+# HTTP client files
+tests/
