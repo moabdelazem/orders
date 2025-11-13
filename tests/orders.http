@@ -1,11 +1,11 @@
 ### Liveness Probe (Kubernetes Health Check)
-GET http://localhost:8080/health
+GET http://localhost:6767/health
 
 ### Readiness Probe (Kubernetes Readiness Check)
-GET http://localhost:8080/ready
+GET http://localhost:6767/ready
 
 ### Create Order - Success
-POST http://localhost:8080/v1/orders
+POST http://localhost:6767/v1/orders
 Content-Type: application/json
 
 {
@@ -27,7 +27,7 @@ Content-Type: application/json
 }
 
 ### Create Order - Minimal (with defaults)
-POST http://localhost:8080/v1/orders
+POST http://localhost:6767/v1/orders
 Content-Type: application/json
 
 {
@@ -42,7 +42,7 @@ Content-Type: application/json
 }
 
 ### Create Order - Multiple Items
-POST http://localhost:8080/v1/orders
+POST http://localhost:6767/v1/orders
 Content-Type: application/json
 
 {
@@ -69,7 +69,7 @@ Content-Type: application/json
 }
 
 ### Create Order - Validation Error (missing customer_id)
-POST http://localhost:8080/v1/orders
+POST http://localhost:6767/v1/orders
 Content-Type: application/json
 
 {
@@ -83,7 +83,7 @@ Content-Type: application/json
 }
 
 ### Create Order - Validation Error (no items)
-POST http://localhost:8080/v1/orders
+POST http://localhost:6767/v1/orders
 Content-Type: application/json
 
 {
@@ -91,7 +91,7 @@ Content-Type: application/json
 }
 
 ### Create Order - Validation Error (invalid quantity)
-POST http://localhost:8080/v1/orders
+POST http://localhost:6767/v1/orders
 Content-Type: application/json
 
 {
@@ -106,7 +106,7 @@ Content-Type: application/json
 }
 
 ### Create Order - Validation Error (negative price)
-POST http://localhost:8080/v1/orders
+POST http://localhost:6767/v1/orders
 Content-Type: application/json
 
 {
@@ -121,39 +121,39 @@ Content-Type: application/json
 }
 
 ### Get Order by ID - Existing Order
-GET http://localhost:8080/v1/orders/1
+GET http://localhost:6767/v1/orders/1
 
 ### Get Order by ID - Non-existent Order
-GET http://localhost:8080/v1/orders/999999
+GET http://localhost:6767/v1/orders/999999
 
 ### Get Order by ID - Invalid ID
-GET http://localhost:8080/v1/orders/abc
+GET http://localhost:6767/v1/orders/abc
 
 ### Delete Order - Existing Order (use ID from create response)
-DELETE http://localhost:8080/v1/orders/6
+DELETE http://localhost:6767/v1/orders/6
 
 ### Delete Order - Non-existent Order
-DELETE http://localhost:8080/v1/orders/999999
+DELETE http://localhost:6767/v1/orders/999999
 
 ### Delete Order - Invalid ID
-DELETE http://localhost:8080/v1/orders/invalid
+DELETE http://localhost:6767/v1/orders/invalid
 
 ### Delete Order
-DELETE http://localhost:8080/v1/orders/2
+DELETE http://localhost:6767/v1/orders/2
 
 ### ============================================
 ### GET ALL ORDERS TESTS
 ### ============================================
 
 ### Get All Orders - Success
-GET http://localhost:8080/v1/orders
+GET http://localhost:6767/v1/orders
 
 ### ============================================
 ### UPDATE ORDER TESTS
 ### ============================================
 
 ### Update Order - Success (change status and items)
-PUT http://localhost:8080/v1/orders/1
+PUT http://localhost:6767/v1/orders/1
 Content-Type: application/json
 
 {
@@ -169,7 +169,7 @@ Content-Type: application/json
 }
 
 ### Update Order - Change to Completed
-PUT http://localhost:8080/v1/orders/4
+PUT http://localhost:6767/v1/orders/4
 Content-Type: application/json
 
 {
@@ -184,7 +184,7 @@ Content-Type: application/json
 }
 
 ### Update Order - Multiple Items
-PUT http://localhost:8080/v1/orders/5
+PUT http://localhost:6767/v1/orders/5
 Content-Type: application/json
 
 {
@@ -210,7 +210,7 @@ Content-Type: application/json
 }
 
 ### Update Order - Non-existent Order
-PUT http://localhost:8080/v1/orders/999999
+PUT http://localhost:6767/v1/orders/999999
 Content-Type: application/json
 
 {
@@ -225,7 +225,7 @@ Content-Type: application/json
 }
 
 ### Update Order - Invalid Status
-PUT http://localhost:8080/v1/orders/1
+PUT http://localhost:6767/v1/orders/1
 Content-Type: application/json
 
 {
@@ -240,7 +240,7 @@ Content-Type: application/json
 }
 
 ### Update Order - Missing Status
-PUT http://localhost:8080/v1/orders/1
+PUT http://localhost:6767/v1/orders/1
 Content-Type: application/json
 
 {
@@ -254,7 +254,7 @@ Content-Type: application/json
 }
 
 ### Update Order - No Items
-PUT http://localhost:8080/v1/orders/1
+PUT http://localhost:6767/v1/orders/1
 Content-Type: application/json
 
 {
@@ -262,7 +262,7 @@ Content-Type: application/json
 }
 
 ### Update Order - Invalid Item (zero quantity)
-PUT http://localhost:8080/v1/orders/1
+PUT http://localhost:6767/v1/orders/1
 Content-Type: application/json
 
 {
@@ -281,29 +281,29 @@ Content-Type: application/json
 ###
 
 ### Process Order - Success
-POST http://localhost:8080/v1/orders/1/process
+POST http://localhost:6767/v1/orders/1/process
 
 ### Process Order - Non-existent Order
-POST http://localhost:8080/v1/orders/999999/process
+POST http://localhost:6767/v1/orders/999999/process
 
 ### Process Order - Invalid ID
-POST http://localhost:8080/v1/orders/abc/process
+POST http://localhost:6767/v1/orders/abc/process
 
 ###
 # Complete Order Tests
 ###
 
 ### Complete Order - Success
-POST http://localhost:8080/v1/orders/4/complete
+POST http://localhost:6767/v1/orders/4/complete
 
 ### Complete Order - Non-existent Order
-POST http://localhost:8080/v1/orders/999999/complete
+POST http://localhost:6767/v1/orders/999999/complete
 
 ### Complete Order - Invalid ID
-POST http://localhost:8080/v1/orders/xyz/complete
+POST http://localhost:6767/v1/orders/xyz/complete
 
 ### Update Order - Invalid Item (zero quantity)
-PUT http://localhost:8080/v1/orders/1
+PUT http://localhost:6767/v1/orders/1
 Content-Type: application/json
 
 {

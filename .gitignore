@@ -47,3 +47,4 @@ ehthumbs.db
 
 # Environment files
 .env
+.env.prod
