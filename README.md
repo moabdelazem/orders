@@ -1,4 +1,4 @@
-# Simple Orders API For Kubernetes Deployment
+# Orders API For Kubernetes Deployment
 
 This is a simple Orders API built with Go, designed for deployment on Kubernetes. The API allows you to create, retrieve, update, and delete orders. Each order consists of an ID, customer name, item list, total amount, and status.
 
@@ -27,3 +27,44 @@ The application can be configured using environment variables defined in the `.e
 - `DB_PASSWORD`: Database password.
 - `DB_NAME`: Database name.
 - `DB_SSLMODE`: Database SSL mode.
+
+## How to Run
+
+### Using Docker Compose
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/moabdelazem/orders.git
+   cd orders
+   ```
+
+2. Create a `.env` file in the root directory and populate it with the necessary environment variables.
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Build and run the application using Docker Compose:
+
+   ```bash
+   docker compose -f docker-compose.prod.yaml up --build
+   ```
+
+### Using Kubernetes
+
+1. Ensure you have a Kubernetes cluster running (e.g., Minikube, Kind, or a cloud provider).
+
+2. Apply the Kubernetes manifests:
+
+   ```bash
+   kubectl apply -f kubernetes/namespace.yaml
+   kubectl apply -f kubernetes/infra/postgres/
+   kubectl apply -f kubernetes/app/
+   ```
+
+3. Monitor the deployment:
+
+   ```bash
+   kubectl get pods -n orders-ns
+   ```

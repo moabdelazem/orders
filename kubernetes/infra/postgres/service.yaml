@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-database-service
+  namespace: orders-ns
+spec:
+  selector:
+    app: orders-database
+  ports:
+  - port: 5432
+    targetPort: 5432
+  type: ClusterIP
+  clusterIP: None
